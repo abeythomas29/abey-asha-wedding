@@ -3,7 +3,7 @@
   const data = window.WEDDING_DATA;
   const { couple, wedding, events, scripture } = data;
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const mapsUrl = query => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+  const mapsUrl = ev => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ev.mapsQuery)}${ev.mapsPlaceId ? `&query_place_id=${ev.mapsPlaceId}` : ''}`;
   const pairText = `${couple.groomShort} & ${couple.brideShort}`;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -68,6 +68,7 @@
 
   document.getElementById('app').innerHTML = `
     <main class="invitation" id="invitation" inert>
+      ${events.filter(ev => ev.changedFrom).map(ev => `<a class="venue-update" href="#venue-${esc(ev.id)}"><strong>${esc(ev.title)} venue changed</strong>Now at ${esc(ev.venue)}, not ${esc(ev.changedFrom)}. <u>See details</u></a>`).join('')}
       <section class="hero" data-scene aria-label="Wedding invitation">
         ${scene(true)}
         <div class="hero-copy">
@@ -119,14 +120,15 @@ ${storySection}
         <div class="venue-scene reveal"><img src="./assets/couple-arch.webp" alt="" loading="lazy"></div>
         <p class="venue-caption">Two blessings, one beautiful day in Bhopal</p>
         ${events.map(ev => `
-          <div class="location-frame reveal">
+          <div class="location-frame reveal" id="venue-${esc(ev.id)}">
             <p class="kicker">${esc(ev.title)}</p>
             <h3 class="venue-name">${esc(ev.venue)}</h3>
             <div class="rule" aria-hidden="true"></div>
             <address class="venue-address">${esc(ev.address)}</address>
+            ${ev.changedFrom ? `<p class="venue-changed">Updated venue. Earlier invitations said ${esc(ev.changedFrom)}.</p>` : ''}
             <p class="venue-time">${esc(wedding.longDate)}<br>${esc(ev.time)}</p>
             <div class="actions">
-              <a class="action" href="${mapsUrl(ev.mapsQuery)}" target="_blank" rel="noopener noreferrer">Open in maps</a>
+              <a class="action" href="${mapsUrl(ev)}" target="_blank" rel="noopener noreferrer">Open in maps</a>
               <button class="action secondary" data-calendar="${esc(ev.id)}">Add to calendar</button>
             </div>
           </div>`).join('')}
@@ -159,6 +161,7 @@ ${storySection}
         <div class="closing-colophon">
           <img class="monogram" src="./assets/monogram.webp" alt="A and A monogram beneath a church arch" loading="lazy">
           <button class="reopen" id="reopen">Open the envelope again <span aria-hidden="true">↺</span></button>
+          ${data.media.music && data.media.musicCredit ? `<p class="music-credit">Music: <a href="${esc(data.media.musicCredit.url)}" target="_blank" rel="noopener noreferrer">“${esc(data.media.musicCredit.title)}”</a> by ${esc(data.media.musicCredit.artist)}, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>` : ''}
         </div>
       </footer>
     </main>
@@ -280,6 +283,7 @@ ${storySection}
     const ics = [
       'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Abey and Asha//Wedding//EN', 'BEGIN:VEVENT',
       `UID:${ev.id}-${Date.parse(ev.startISO)}@abey-asha-wedding`,
+      `SEQUENCE:${ev.changedFrom ? 1 : 0}`, // same UID, higher number: calendars replace the saved event
       `DTSTAMP:${stamp(new Date())}`,
       `DTSTART:${stamp(new Date(ev.startISO))}`,
       `DTEND:${stamp(new Date(ev.endISO))}`,

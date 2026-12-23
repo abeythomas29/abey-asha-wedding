@@ -227,6 +227,10 @@ body.scene-arriving .hero-copy > *, body:not(.locked) .hero-copy > * { opacity: 
 .venue-section { padding: 75px 30px 70px; overflow: hidden; }
 .venue-scene { overflow: hidden; border-radius: 48% 48% 0 0 / 40% 40% 0 0; margin: 0 0 30px; height: 300px; }
 .venue-scene img { width: 100%; height: 118%; object-fit: cover; object-position: 50% 15%; translate: 0 calc(var(--p) * -20px - 8%); }
+.venue-update { display: block; padding: 14px 24px; background: var(--accent); color: #fff; text-align: center; text-decoration: none; font-size: 16px; line-height: 1.4; }
+.venue-update strong { display: block; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+.venue-changed { margin: 0 auto 14px; max-width: 290px; padding: 8px 14px; border: 1px solid var(--metal); border-radius: 4px; font-size: 16px; line-height: 1.4; }
+.music-credit { font-size: 13px; line-height: 1.5; margin: 26px auto 0; }
 .venue-caption { font-size: 13px; font-style: italic; margin: -18px 0 30px; opacity: .75; }
 .location-frame {
   position: relative; border: 1px solid var(--metal); outline: 1px solid color-mix(in srgb, var(--metal) 45%, transparent);

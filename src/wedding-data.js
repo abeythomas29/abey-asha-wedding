@@ -4,9 +4,9 @@ window.WEDDING_DATA = {
     groomShort: 'Abey',
     brideShort: 'Asha',
     groom: 'Dr. Abey Thomas',
-    bride: 'Ms. Asha Singh',
+    bride: 'Ms. Asha',
     groomParents: 'S/o Mrs. Ammini Thomas & Mr. Thomas David',
-    brideParents: 'D/o Mrs. Roshni & Mr. Bhajan Singh',
+    brideParents: 'D/o Mrs. Roshni & Mr. Bhajan',
     heroNote: 'With the blessings of our families'
   },
   scripture: {
@@ -79,9 +79,13 @@ window.WEDDING_DATA = {
       shortTime: '6:00 PM',
       startISO: '2027-01-11T18:00:00+05:30',
       endISO: '2027-01-11T22:00:00+05:30',
-      venue: 'Natraj Hall',
-      address: 'Gautam Nagar, Sector A, Habib Ganj, Bhopal, Madhya Pradesh 462023',
-      mapsQuery: 'Natraj Hall, Gautam Nagar, Sector A, Habib Ganj, Bhopal, Madhya Pradesh 462023'
+      venue: 'Grand Mandapam Resort (NCC\u00a0Ground)',
+      address: 'Raisen Road, Piplani, BHEL, Bhopal, Madhya Pradesh 462022',
+      mapsQuery: 'Grand Mandapam Resort - NCC ground Venue, Raisen Rd, Piplani, BHEL, Bhopal, Madhya Pradesh 462022',
+      // Google's ID for this exact hall: there is a second Grand Mandapam Resort (St Theresa Ground) in Bhopal.
+      mapsPlaceId: 'ChIJbXsKIwBDfDkRmqyFQd_-_Og',
+      // Shows the "venue changed" notes for guests who saw the old one. Delete this line to remove them.
+      changedFrom: 'Natraj Hall'
     }
   ],
   // Paste the Google Apps Script web app URL (ends in /exec) to save replies to the sheet.
@@ -91,7 +95,9 @@ window.WEDDING_DATA = {
     note: 'Your presence would make our day even more special. Please tell us if you can join us.'
   },
   media: {
-    // Optional: put an mp3 in assets/ and set its path, e.g. './assets/music.mp3'.
-    music: ''
+    // Starts softly when the envelope is opened. Set to '' for no music.
+    music: './assets/reunited.mp3',
+    // The track's free licence (CC BY 4.0) requires this credit to stay on the page.
+    musicCredit: { title: 'Reunited', artist: 'Kevin MacLeod (incompetech.com)', url: 'https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1200068' }
   }
 };
